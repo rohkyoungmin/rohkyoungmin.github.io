@@ -23,19 +23,22 @@
     }
   }
 
+  const korean = document.documentElement.lang === 'ko';
+  const menuLabel = korean ? '메뉴 +' : 'Menu +';
+  const closeLabel = korean ? '닫기 −' : 'Close −';
   const menu = document.querySelector('.menu-button');
   const links = document.querySelector('.nav-links');
   if (menu && links) {
     const closeMenu = () => {
       links.classList.remove('is-open');
       menu.setAttribute('aria-expanded', 'false');
-      menu.textContent = 'Menu +';
+      menu.textContent = menuLabel;
     };
     menu.addEventListener('click', () => {
       const open = menu.getAttribute('aria-expanded') !== 'true';
       links.classList.toggle('is-open', open);
       menu.setAttribute('aria-expanded', String(open));
-      menu.textContent = open ? 'Close −' : 'Menu +';
+      menu.textContent = open ? closeLabel : menuLabel;
     });
     links.addEventListener('click', event => {
       if (event.target.closest('a')) closeMenu();
@@ -82,7 +85,7 @@
       publication.hidden = !show;
       if (show) visible++;
     });
-    if (count) count.textContent = document.documentElement.lang === 'ko' ? `${String(visible).padStart(2, '0')}편` : `${String(visible).padStart(2, '0')} entries`;
+    if (count) count.textContent = korean ? `${String(visible).padStart(2, '0')}편` : `${String(visible).padStart(2, '0')} ${visible === 1 ? 'entry' : 'entries'}`;
   }));
 
   // Photo links remain usable without JavaScript; enhance them with a modal viewer.
